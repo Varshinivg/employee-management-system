@@ -1,23 +1,96 @@
+
 <!DOCTYPE html>
 <html>
 <head>
     <title>Employee Management System</title>
-</head>
-<body>
-    <h1>Employee Management System</h1>
-    <p>Welcome to our Employee Management System!</p>
-    <p>This project is developed using Git and GitHub.</p>
-    <h2>Employee Details</h2>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f6f9;
+        }
 
-<ul>
-    <li>Employee ID</li>
-    <li>Employee Name</li>
-    <li>Department</li>
-    <li>Email Address</li>
-    <li>Employee Designation</li>
-    <label for="Department">Employee Department:</label>
-    <input type="text" id="department" name="department">
-</ul>
+        header {
+            background-color: #243b55;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #141e30;
+            padding: 12px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background-color: white;
+            width: 70%;
+            margin: 20px auto;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        ul {
+            line-height: 2;
+        }
+
+        input {
+            padding: 8px;
+            margin: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Employee Management System</h1>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#employee-details">Employee Details</a>
+        <a href="#add-employee">Add Employee</a>
+    </nav>
+
+    <section class="welcome">
+        <h2>Welcome to EMS!</h2>
+        <p>Manage employee information efficiently in one place.</p>
+        <p>This project is developed using Git and GitHub.</p>
+    </section>
+
+    <div class="container" id="employee-details">
+        <h2>Employee Details</h2>
+
+        <ul>
+            <li>Employee ID</li>
+            <li>Employee Name</li>
+            <li>Department</li>
+            <li>Email Address</li>
+            <li>Employee Designation</li>
+        </ul>
+    </div>
+
+    <div class="container" id="add-employee">
+        <h2>Add Employee</h2>
+
+        <label for="department">Employee Department:</label>
+        <input type="text" id="department" name="department"
+               placeholder="Enter department">
+    </div>
+
 </body>
 </html>
 
