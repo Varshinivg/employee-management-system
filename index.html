@@ -1,12 +1,463 @@
+
 <!DOCTYPE html>
 <html>
 <head>
     <title>Employee Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f6f9;
+        }
+
+        header {
+            background-color: #243b55;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #141e30;
+            padding: 12px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background-color: white;
+            width: 70%;
+            margin: 20px auto;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        ul {
+            line-height: 2;
+        }
+
+        input {
+            padding: 8px;
+            margin: 8px;
+        }
+        .form-group {
+    margin: 15px 0;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    width: 90%;
+    padding: 10px;
+    margin: 5px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.submit-btn {
+    background-color: #243b55;
+    color: white;
+}
+
+.reset-btn {
+    background-color: #ccc;
+}
+
+.directory-section {
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.directory-section h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.directory-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.directory-controls input,
+.directory-controls select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    flex: 1;
+}
+
+#employeeTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#employeeTable th,
+#employeeTable td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+#employeeTable th {
+    background-color: #333;
+    color: white;
+}
+
+#employeeTable tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+@media (max-width: 600px) {
+    .directory-controls {
+        flex-direction: column;
+    }
+}
+
+.action-btn {
+    padding: 7px 12px;
+    margin: 3px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+}
+
+.edit-btn {
+    background-color: #2563eb;
+}
+
+.delete-btn {
+    background-color: #dc2626;
+}
+
+.action-btn:hover {
+    opacity: 0.8;
+}
+
+    </style>
 </head>
+
 <body>
-    <h1>Employee Management System</h1>
-    <p>Welcome to our Employee Management System!</p>
-    <p>This project is developed using Git and GitHub.</p>
+
+    <header>
+        <h1>Employee Management System</h1>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#employee-details">Employee Details</a>
+        <a href="#add-employee">Add Employee</a>
+    </nav>
+
+    <section class="welcome">
+        <h2>Welcome to EMS!</h2>
+        <p>Manage employee information efficiently in one place.</p>
+        <p>This project is developed using Git and GitHub.</p>
+    </section>
+
+    <div class="container" id="employee-details">
+        <h2>Employee Details</h2>
+
+        <ul>
+            <li>Employee ID</li>
+            <li>Employee Name</li>
+            <li>Department</li>
+            <li>Email Address</li>
+            <li>Employee Designation</li>
+        </ul>
+    </div>
+
+   
+<div class="container" id="add-employee">
+    <h2>Employee Registration</h2>
+
+    <form>
+        <div class="form-group">
+            <label for="employeeId">Employee ID:</label>
+            <input type="text" id="employeeId"
+                   name="employeeId"
+                   placeholder="Enter employee ID" required>
+        </div>
+
+        <div class="form-group">
+            <label for="employeeName">Employee Name:</label>
+            <input type="text" id="employeeName"
+                   name="employeeName"
+                   placeholder="Enter employee name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address:</label>
+            <input type="email" id="email"
+                   name="email"
+                   placeholder="Enter email address" required>
+        </div>
+
+        <div class="form-group">
+            <label for="department">Department:</label>
+            <select id="department" name="department" required>
+                <option value="">Select Department</option>
+                <option value="IT">IT</option>
+                <option value="HR">HR</option>
+                <option value="Finance">Finance</option>
+                <option value="Marketing">Marketing</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="designation">Designation:</label>
+            <input type="text" id="designation"
+                   name="designation"
+                   placeholder="Enter designation" required>
+        </div>
+
+        <div class="form-group">
+            <label for="joiningDate">Date of Joining:</label>
+            <input type="date" id="joiningDate"
+                   name="joiningDate" required>
+        </div>
+
+        <div class="form-group">
+    <label for="phone">Phone Number:</label>
+    <input type="tel" id="phone"
+           name="phone"
+           placeholder="Enter phone number"
+           required>
+       </div>
+
+        <button type="submit" class="submit-btn">
+            Register Employee
+        </button>
+
+        <button type="reset" class="reset-btn">
+            Reset
+        </button>
+    </form>
+</div>
+
+<section class="directory-section">
+    <h2>Employee Directory</h2>
+
+    <div class="directory-controls">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search employee by name..."
+            onkeyup="filterEmployees()"
+        >
+
+        <select id="departmentFilter" onchange="filterEmployees()">
+            <option value="">All Departments</option>
+            <option value="IT">IT</option>
+            <option value="HR">HR</option>
+            <option value="Finance">Finance</option>
+            <option value="Marketing">Marketing</option>
+        </select>
+    </div>
+
+    <table id="employeeTable">
+        <thead>
+            <tr>
+                <th>Employee ID</th>
+                <th>Employee Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Designation</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>EMP001</td>
+                <td>Arun Kumar</td>
+                <td>arun@gmail.com</td>
+                <td>IT</td>
+                <td>Developer</td>
+            </tr>
+            <tr>
+                <td>EMP002</td>
+                <td>Priya Sharma</td>
+                <td>priya@gmail.com</td>
+                <td>HR</td>
+                <td>HR Executive</td>
+            </tr>
+            <tr>
+                <td>EMP003</td>
+                <td>Rahul Raj</td>
+                <td>rahul@gmail.com</td>
+                <td>Finance</td>
+                <td>Accountant</td>
+            </tr>
+            <tr>
+                <td>EMP004</td>
+                <td>Divya S</td>
+                <td>divya@gmail.com</td>
+                <td>Marketing</td>
+                <td>Marketing Executive</td>
+            </tr>
+            <tr>
+                <td>EMP005</td>
+                <td>Karthik M</td>
+                <td>karthik@gmail.com</td>
+                <td>IT</td>
+                <td>Tester</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<script>
+
+function filterEmployees() {
+    const searchValue = document.getElementById("searchInput").value.toLowerCase();
+    const departmentValue = document.getElementById("departmentFilter").value;
+
+    const table = document.getElementById("employeeTable");
+    const rows = table.getElementsByTagName("tbody")[0].getElementsByTagName("tr");
+
+    for (let i = 0; i < rows.length; i++) {
+        const name = rows[i].cells[1].textContent.toLowerCase();
+        const department = rows[i].cells[3].textContent;
+
+        const matchesName = name.includes(searchValue);
+        const matchesDepartment =
+            departmentValue === "" || department === departmentValue;
+
+        rows[i].style.display =
+            matchesName && matchesDepartment ? "" : "none";
+    }
+}
+
+// Day 18 - Add Edit and Delete buttons
+
+function addActionButtons() {
+
+    const table = document.getElementById("employeeTable");
+
+    if (!table) return;
+
+    const headerRow = table.querySelector("tr");
+
+    // Add Actions heading
+    const actionHeader = document.createElement("th");
+    actionHeader.textContent = "Actions";
+    headerRow.appendChild(actionHeader);
+
+    // Add buttons to every employee row
+    const rows = table.querySelectorAll("tr");
+
+    rows.forEach((row, index) => {
+
+        if (index === 0) return;
+
+        const actionCell = document.createElement("td");
+
+        const editButton = document.createElement("button");
+        editButton.textContent = "Edit";
+        editButton.className = "action-btn edit-btn";
+        editButton.onclick = function () {
+            editEmployee(row);
+        };
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.className = "action-btn delete-btn";
+        deleteButton.onclick = function () {
+            deleteEmployee(row);
+        };
+
+        actionCell.appendChild(editButton);
+        actionCell.appendChild(deleteButton);
+
+        row.appendChild(actionCell);
+    });
+}
+
+
+// Edit employee details
+function editEmployee(row) {
+
+    const cells = row.querySelectorAll("td");
+
+    const fields = [
+        "Employee ID",
+        "Employee Name",
+        "Email",
+        "Department",
+        "Designation"
+    ];
+
+    for (let i = 0; i < 5; i++) {
+
+        const updatedValue = prompt(
+            "Enter new " + fields[i] + ":",
+            cells[i].textContent
+        );
+
+        if (updatedValue === null) {
+            return;
+        }
+
+        if (updatedValue.trim() === "") {
+            alert("Value cannot be empty!");
+            return;
+        }
+
+        cells[i].textContent = updatedValue.trim();
+    }
+
+    alert("Employee details updated successfully!");
+}
+
+
+// Delete employee
+function deleteEmployee(row) {
+
+    const confirmation = confirm(
+        "Are you sure you want to delete this employee?"
+    );
+
+    if (confirmation) {
+
+        row.remove();
+
+        alert("Employee deleted successfully!");
+    }
+}
+
+// Display action buttons
+addActionButtons();
+
+</script>
+
 </body>
 </html>
 
