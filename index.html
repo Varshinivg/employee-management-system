@@ -3,6 +3,7 @@
 <html>
 <head>
     <title>Employee Management System</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -42,126 +43,127 @@
             border-radius: 8px;
         }
 
-        ul {
-            line-height: 2;
-        }
-
-        input {
-            padding: 8px;
-            margin: 8px;
-        }
         .form-group {
-    margin: 15px 0;
-}
+            margin: 15px 0;
+        }
 
-.form-group label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: bold;
-}
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
 
-.form-group input,
-.form-group select {
-    width: 90%;
-    padding: 10px;
-    margin: 5px 0;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-}
+        .form-group input,
+        .form-group select {
+            width: 90%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
 
-button {
-    padding: 10px 20px;
-    margin: 10px 5px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
+        button {
+            padding: 10px 20px;
+            margin: 10px 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
 
-.submit-btn {
-    background-color: #243b55;
-    color: white;
-}
+        .submit-btn {
+            background-color: #243b55;
+            color: white;
+        }
 
-.reset-btn {
-    background-color: #ccc;
-}
+        .reset-btn {
+            background-color: #ccc;
+        }
 
-.directory-section {
-    margin: 30px auto;
-    padding: 25px;
-    background: white;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
+        .directory-section {
+            width: 90%;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            box-sizing: border-box;
+        }
 
-.directory-section h2 {
-    text-align: center;
-    margin-bottom: 20px;
-    color: #333;
-}
+        .directory-section h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
 
-.directory-controls {
-    display: flex;
-    gap: 15px;
-    margin-bottom: 20px;
-}
+        .directory-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
 
-.directory-controls input,
-.directory-controls select {
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    flex: 1;
-}
+        .directory-controls input,
+        .directory-controls select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            flex: 1;
+        }
 
-#employeeTable {
-    width: 100%;
-    border-collapse: collapse;
-}
+        #employeeTable {
+            width: 100%;
+            border-collapse: collapse;
+        }
 
-#employeeTable th,
-#employeeTable td {
-    padding: 12px;
-    border: 1px solid #ddd;
-    text-align: left;
-}
+        #employeeTable th,
+        #employeeTable td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
 
-#employeeTable th {
-    background-color: #333;
-    color: white;
-}
+        #employeeTable th {
+            background-color: #333;
+            color: white;
+        }
 
-#employeeTable tr:nth-child(even) {
-    background-color: #f2f2f2;
-}
+        #employeeTable tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
 
-@media (max-width: 600px) {
-    .directory-controls {
-        flex-direction: column;
-    }
-}
+        .action-btn {
+            padding: 7px 12px;
+            margin: 3px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+        }
 
-.action-btn {
-    padding: 7px 12px;
-    margin: 3px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    color: white;
-}
+        .edit-btn {
+            background-color: #2563eb;
+        }
 
-.edit-btn {
-    background-color: #2563eb;
-}
+        .delete-btn {
+            background-color: #dc2626;
+        }
 
-.delete-btn {
-    background-color: #dc2626;
-}
+        .action-btn:hover {
+            opacity: 0.8;
+        }
 
-.action-btn:hover {
-    opacity: 0.8;
-}
+        @media (max-width: 600px) {
+            .directory-controls {
+                flex-direction: column;
+            }
 
+            .container {
+                width: 85%;
+            }
+
+            .directory-section {
+                overflow-x: auto;
+            }
+        }
     </style>
 </head>
 
@@ -185,7 +187,6 @@ button {
 
     <div class="container" id="employee-details">
         <h2>Employee Details</h2>
-
         <ul>
             <li>Employee ID</li>
             <li>Employee Name</li>
@@ -195,36 +196,84 @@ button {
         </ul>
     </div>
 
-   
-<div class="container" id="add-employee">
-    <h2>Employee Registration</h2>
+    <!-- Employee Registration -->
+    <div class="container" id="add-employee">
+        <h2>Employee Registration</h2>
 
-    <form>
-        <div class="form-group">
-            <label for="employeeId">Employee ID:</label>
-            <input type="text" id="employeeId"
-                   name="employeeId"
-                   placeholder="Enter employee ID" required>
-        </div>
+        <form id="employeeForm">
 
-        <div class="form-group">
-            <label for="employeeName">Employee Name:</label>
-            <input type="text" id="employeeName"
-                   name="employeeName"
-                   placeholder="Enter employee name" required>
-        </div>
+            <div class="form-group">
+                <label for="employeeId">Employee ID:</label>
+                <input type="text" id="employeeId"
+                       placeholder="Enter employee ID" required>
+            </div>
 
-        <div class="form-group">
-            <label for="email">Email Address:</label>
-            <input type="email" id="email"
-                   name="email"
-                   placeholder="Enter email address" required>
-        </div>
+            <div class="form-group">
+                <label for="employeeName">Employee Name:</label>
+                <input type="text" id="employeeName"
+                       placeholder="Enter employee name" required>
+            </div>
 
-        <div class="form-group">
-            <label for="department">Department:</label>
-            <select id="department" name="department" required>
-                <option value="">Select Department</option>
+            <div class="form-group">
+                <label for="email">Email Address:</label>
+                <input type="email" id="email"
+                       placeholder="Enter email address" required>
+            </div>
+
+            <div class="form-group">
+                <label for="department">Department:</label>
+                <select id="department" required>
+                    <option value="">Select Department</option>
+                    <option value="IT">IT</option>
+                    <option value="HR">HR</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Marketing">Marketing</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="designation">Designation:</label>
+                <input type="text" id="designation"
+                       placeholder="Enter designation" required>
+            </div>
+
+            <div class="form-group">
+                <label for="joiningDate">Date of Joining:</label>
+                <input type="date" id="joiningDate" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone"
+                       placeholder="Enter phone number" required>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Register Employee
+            </button>
+
+            <button type="reset" class="reset-btn">
+                Reset
+            </button>
+
+        </form>
+    </div>
+
+    <!-- Employee Directory -->
+    <section class="directory-section">
+        <h2>Employee Directory</h2>
+
+        <div class="directory-controls">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search employee by name..."
+                oninput="filterEmployees()"
+            >
+
+            <select id="departmentFilter"
+                    onchange="filterEmployees()">
+                <option value="">All Departments</option>
                 <option value="IT">IT</option>
                 <option value="HR">HR</option>
                 <option value="Finance">Finance</option>
@@ -232,232 +281,298 @@ button {
             </select>
         </div>
 
-        <div class="form-group">
-            <label for="designation">Designation:</label>
-            <input type="text" id="designation"
-                   name="designation"
-                   placeholder="Enter designation" required>
-        </div>
+        <table id="employeeTable">
+            <thead>
+                <tr>
+                    <th>Employee ID</th>
+                    <th>Employee Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Designation</th>
+                    <th>Joining Date</th>
+                    <th>Phone</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
 
-        <div class="form-group">
-            <label for="joiningDate">Date of Joining:</label>
-            <input type="date" id="joiningDate"
-                   name="joiningDate" required>
-        </div>
+            <tbody id="employeeTableBody"></tbody>
+        </table>
+    </section>
 
-        <div class="form-group">
-    <label for="phone">Phone Number:</label>
-    <input type="tel" id="phone"
-           name="phone"
-           placeholder="Enter phone number"
-           required>
-       </div>
+    <script>
 
-        <button type="submit" class="submit-btn">
-            Register Employee
-        </button>
+        // Day 19: Load employee records from localStorage
 
-        <button type="reset" class="reset-btn">
-            Reset
-        </button>
-    </form>
-</div>
+        const STORAGE_KEY = "emsEmployees";
 
-<section class="directory-section">
-    <h2>Employee Directory</h2>
+        const defaultEmployees = [
+            {
+                id: "EMP001",
+                name: "Arun Kumar",
+                email: "arun@gmail.com",
+                department: "IT",
+                designation: "Developer",
+                joiningDate: "2025-01-10",
+                phone: "9876543210"
+            },
+            {
+                id: "EMP002",
+                name: "Priya Sharma",
+                email: "priya@gmail.com",
+                department: "HR",
+                designation: "HR Executive",
+                joiningDate: "2025-02-15",
+                phone: "9876543211"
+            },
+            {
+                id: "EMP003",
+                name: "Rahul Raj",
+                email: "rahul@gmail.com",
+                department: "Finance",
+                designation: "Accountant",
+                joiningDate: "2025-03-20",
+                phone: "9876543212"
+            },
+            {
+                id: "EMP004",
+                name: "Divya S",
+                email: "divya@gmail.com",
+                department: "Marketing",
+                designation: "Marketing Executive",
+                joiningDate: "2025-04-05",
+                phone: "9876543213"
+            },
+            {
+                id: "EMP005",
+                name: "Karthik M",
+                email: "karthik@gmail.com",
+                department: "IT",
+                designation: "Tester",
+                joiningDate: "2025-05-12",
+                phone: "9876543214"
+            }
+        ];
 
-    <div class="directory-controls">
-        <input
-            type="text"
-            id="searchInput"
-            placeholder="Search employee by name..."
-            onkeyup="filterEmployees()"
-        >
+        // Initialize storage only on the first visit
+        let employees;
 
-        <select id="departmentFilter" onchange="filterEmployees()">
-            <option value="">All Departments</option>
-            <option value="IT">IT</option>
-            <option value="HR">HR</option>
-            <option value="Finance">Finance</option>
-            <option value="Marketing">Marketing</option>
-        </select>
-    </div>
+        try {
+            const savedEmployees = localStorage.getItem(STORAGE_KEY);
 
-    <table id="employeeTable">
-        <thead>
-            <tr>
-                <th>Employee ID</th>
-                <th>Employee Name</th>
-                <th>Email</th>
-                <th>Department</th>
-                <th>Designation</th>
-            </tr>
-        </thead>
+            employees = savedEmployees === null
+                ? defaultEmployees
+                : JSON.parse(savedEmployees);
 
-        <tbody>
-            <tr>
-                <td>EMP001</td>
-                <td>Arun Kumar</td>
-                <td>arun@gmail.com</td>
-                <td>IT</td>
-                <td>Developer</td>
-            </tr>
-            <tr>
-                <td>EMP002</td>
-                <td>Priya Sharma</td>
-                <td>priya@gmail.com</td>
-                <td>HR</td>
-                <td>HR Executive</td>
-            </tr>
-            <tr>
-                <td>EMP003</td>
-                <td>Rahul Raj</td>
-                <td>rahul@gmail.com</td>
-                <td>Finance</td>
-                <td>Accountant</td>
-            </tr>
-            <tr>
-                <td>EMP004</td>
-                <td>Divya S</td>
-                <td>divya@gmail.com</td>
-                <td>Marketing</td>
-                <td>Marketing Executive</td>
-            </tr>
-            <tr>
-                <td>EMP005</td>
-                <td>Karthik M</td>
-                <td>karthik@gmail.com</td>
-                <td>IT</td>
-                <td>Tester</td>
-            </tr>
-        </tbody>
-    </table>
-</section>
-
-<script>
-
-function filterEmployees() {
-    const searchValue = document.getElementById("searchInput").value.toLowerCase();
-    const departmentValue = document.getElementById("departmentFilter").value;
-
-    const table = document.getElementById("employeeTable");
-    const rows = table.getElementsByTagName("tbody")[0].getElementsByTagName("tr");
-
-    for (let i = 0; i < rows.length; i++) {
-        const name = rows[i].cells[1].textContent.toLowerCase();
-        const department = rows[i].cells[3].textContent;
-
-        const matchesName = name.includes(searchValue);
-        const matchesDepartment =
-            departmentValue === "" || department === departmentValue;
-
-        rows[i].style.display =
-            matchesName && matchesDepartment ? "" : "none";
-    }
-}
-
-// Day 18 - Add Edit and Delete buttons
-
-function addActionButtons() {
-
-    const table = document.getElementById("employeeTable");
-
-    if (!table) return;
-
-    const headerRow = table.querySelector("tr");
-
-    // Add Actions heading
-    const actionHeader = document.createElement("th");
-    actionHeader.textContent = "Actions";
-    headerRow.appendChild(actionHeader);
-
-    // Add buttons to every employee row
-    const rows = table.querySelectorAll("tr");
-
-    rows.forEach((row, index) => {
-
-        if (index === 0) return;
-
-        const actionCell = document.createElement("td");
-
-        const editButton = document.createElement("button");
-        editButton.textContent = "Edit";
-        editButton.className = "action-btn edit-btn";
-        editButton.onclick = function () {
-            editEmployee(row);
-        };
-
-        const deleteButton = document.createElement("button");
-        deleteButton.textContent = "Delete";
-        deleteButton.className = "action-btn delete-btn";
-        deleteButton.onclick = function () {
-            deleteEmployee(row);
-        };
-
-        actionCell.appendChild(editButton);
-        actionCell.appendChild(deleteButton);
-
-        row.appendChild(actionCell);
-    });
-}
-
-
-// Edit employee details
-function editEmployee(row) {
-
-    const cells = row.querySelectorAll("td");
-
-    const fields = [
-        "Employee ID",
-        "Employee Name",
-        "Email",
-        "Department",
-        "Designation"
-    ];
-
-    for (let i = 0; i < 5; i++) {
-
-        const updatedValue = prompt(
-            "Enter new " + fields[i] + ":",
-            cells[i].textContent
-        );
-
-        if (updatedValue === null) {
-            return;
+            if (!Array.isArray(employees)) {
+                throw new Error("Invalid employee data");
+            }
+        } catch (error) {
+            alert("Unable to load saved employee data.");
+            employees = defaultEmployees;
         }
 
-        if (updatedValue.trim() === "") {
-            alert("Value cannot be empty!");
-            return;
+        // Save employee records
+        function saveEmployees() {
+            localStorage.setItem(
+                STORAGE_KEY,
+                JSON.stringify(employees)
+            );
         }
 
-        cells[i].textContent = updatedValue.trim();
-    }
+        // Display employee records
+        function displayEmployees() {
 
-    alert("Employee details updated successfully!");
-}
+            const tableBody =
+                document.getElementById("employeeTableBody");
 
+            tableBody.innerHTML = "";
 
-// Delete employee
-function deleteEmployee(row) {
+            employees.forEach((employee, index) => {
 
-    const confirmation = confirm(
-        "Are you sure you want to delete this employee?"
-    );
+                const row = document.createElement("tr");
 
-    if (confirmation) {
+                const values = [
+                    employee.id,
+                    employee.name,
+                    employee.email,
+                    employee.department,
+                    employee.designation,
+                    employee.joiningDate,
+                    employee.phone
+                ];
 
-        row.remove();
+                values.forEach(value => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value || "";
+                    row.appendChild(cell);
+                });
 
-        alert("Employee deleted successfully!");
-    }
-}
+                const actionCell = document.createElement("td");
 
-// Display action buttons
-addActionButtons();
+                const editButton = document.createElement("button");
+                editButton.textContent = "Edit";
+                editButton.className = "action-btn edit-btn";
+                editButton.onclick = () => editEmployee(index);
 
-</script>
+                const deleteButton = document.createElement("button");
+                deleteButton.textContent = "Delete";
+                deleteButton.className = "action-btn delete-btn";
+                deleteButton.onclick = () => deleteEmployee(index);
+
+                actionCell.appendChild(editButton);
+                actionCell.appendChild(deleteButton);
+
+                row.appendChild(actionCell);
+                tableBody.appendChild(row);
+            });
+
+            filterEmployees();
+        }
+
+        // Register a new employee
+        document.getElementById("employeeForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const newEmployee = {
+                    id: document.getElementById("employeeId").value.trim(),
+                    name: document.getElementById("employeeName").value.trim(),
+                    email: document.getElementById("email").value.trim(),
+                    department: document.getElementById("department").value,
+                    designation: document.getElementById("designation").value.trim(),
+                    joiningDate: document.getElementById("joiningDate").value,
+                    phone: document.getElementById("phone").value.trim()
+                };
+
+                // Prevent duplicate employee IDs
+                const duplicate = employees.some(employee =>
+                    employee.id.toLowerCase() === newEmployee.id.toLowerCase()
+                );
+
+                if (duplicate) {
+                    alert("Employee ID already exists!");
+                    return;
+                }
+
+                employees.push(newEmployee);
+
+                saveEmployees();
+                displayEmployees();
+
+                this.reset();
+
+                alert("Employee registered successfully!");
+            });
+
+        // Edit employee details
+        function editEmployee(index) {
+
+            const employee = employees[index];
+
+            const fields = [
+                ["Employee ID", "id"],
+                ["Employee Name", "name"],
+                ["Email", "email"],
+                ["Department", "department"],
+                ["Designation", "designation"],
+                ["Joining Date (YYYY-MM-DD)", "joiningDate"],
+                ["Phone", "phone"]
+            ];
+
+            const updatedEmployee = { ...employee };
+
+            for (const [label, key] of fields) {
+
+                const value = prompt(
+                    "Enter new " + label + ":",
+                    updatedEmployee[key]
+                );
+
+                if (value === null) {
+                    return;
+                }
+
+                if (value.trim() === "") {
+                    alert("Value cannot be empty!");
+                    return;
+                }
+
+                updatedEmployee[key] = value.trim();
+            }
+
+            const duplicate = employees.some((item, i) =>
+                i !== index &&
+                item.id.toLowerCase() === updatedEmployee.id.toLowerCase()
+            );
+
+            if (duplicate) {
+                alert("Another employee already has this ID!");
+                return;
+            }
+
+            employees[index] = updatedEmployee;
+
+            saveEmployees();
+            displayEmployees();
+
+            alert("Employee details updated successfully!");
+        }
+
+        // Delete employee details
+        function deleteEmployee(index) {
+
+            const confirmation = confirm(
+                "Are you sure you want to delete this employee?"
+            );
+
+            if (confirmation) {
+
+                employees.splice(index, 1);
+
+                saveEmployees();
+                displayEmployees();
+
+                alert("Employee deleted successfully!");
+            }
+        }
+
+        // Search and department filtering
+        function filterEmployees() {
+
+            const searchValue = document
+                .getElementById("searchInput")
+                .value.toLowerCase();
+
+            const departmentValue = document
+                .getElementById("departmentFilter")
+                .value;
+
+            const rows = document
+                .getElementById("employeeTableBody")
+                .getElementsByTagName("tr");
+
+            for (let i = 0; i < rows.length; i++) {
+
+                const name = rows[i].cells[1].textContent.toLowerCase();
+                const department = rows[i].cells[3].textContent;
+
+                const matchesName = name.includes(searchValue);
+
+                const matchesDepartment =
+                    departmentValue === "" ||
+                    department === departmentValue;
+
+                rows[i].style.display =
+                    matchesName && matchesDepartment ? "" : "none";
+            }
+        }
+
+        // Initialize the application
+        saveEmployees();
+        displayEmployees();
+
+    </script>
 
 </body>
 </html>
-
